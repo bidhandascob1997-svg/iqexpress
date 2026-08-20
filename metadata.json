@@ -1,0 +1,8 @@
+{
+  "name": "Remix IQ Express — Mathematics Quiz Web App",
+  "description": "Mathematics quiz practice platform for competitive examinations with Bengali language support, LaTeX math rendering, chapter management, real-time leaderboard, and full admin controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

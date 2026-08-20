@@ -1,0 +1,110 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Registered student or admin user profile",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "admin"] },
+        "created_at": { "type": "string" }
+      },
+      "required": ["id", "name", "email", "role", "created_at"]
+    },
+    "Chapter": {
+      "title": "Chapter",
+      "description": "Mathematics topic chapter",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "created_at": { "type": "string" }
+      },
+      "required": ["id", "name", "status", "created_at"]
+    },
+    "Question": {
+      "title": "Question",
+      "description": "Multiple choice math question with Bengali and LaTeX support and levels",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "chapter_id": { "type": "string" },
+        "level_number": { "type": "number" },
+        "question_text": { "type": "string" },
+        "question_image": { "type": "string" },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+        "explanation": { "type": "string" },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "created_at": { "type": "string" }
+      },
+      "required": ["id", "chapter_id", "level_number", "question_text", "difficulty", "status", "created_at"]
+    },
+    "Formula": {
+      "title": "Formula",
+      "description": "Math formula or cheat-sheet entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "chapter_id": { "type": "string" },
+        "chapter_name": { "type": "string" },
+        "category": { "type": "string" },
+        "formula_text": { "type": "string" },
+        "explanation": { "type": "string" },
+        "image_url": { "type": "string" },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "created_at": { "type": "string" }
+      },
+      "required": ["id", "title", "formula_text", "status", "created_at"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Completed student quiz session score and accuracy",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "user_id": { "type": "string" },
+        "user_name": { "type": "string" },
+        "chapter_id": { "type": "string" },
+        "chapter_name": { "type": "string" },
+        "level_number": { "type": "number" },
+        "total_questions": { "type": "number" },
+        "correct_answers": { "type": "number" },
+        "incorrect_answers": { "type": "number" },
+        "unanswered": { "type": "number" },
+        "accuracy": { "type": "number" },
+        "time_taken": { "type": "number" },
+        "started_at": { "type": "string" },
+        "completed_at": { "type": "string" }
+      },
+      "required": ["id", "user_id", "chapter_id", "total_questions", "correct_answers", "accuracy", "time_taken", "completed_at"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "#/entities/User",
+      "description": "User profiles"
+    },
+    "/chapters/{chapterId}": {
+      "schema": "#/entities/Chapter",
+      "description": "Math subject chapters"
+    },
+    "/questions/{questionId}": {
+      "schema": "#/entities/Question",
+      "description": "Practice questions with level indicators"
+    },
+    "/formulas/{formulaId}": {
+      "schema": "#/entities/Formula",
+      "description": "Mathematical formula definitions"
+    },
+    "/attempts/{attemptId}": {
+      "schema": "#/entities/QuizAttempt",
+      "description": "Recorded student quiz attempts"
+    }
+  }
+}
